@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Mamun Productivity Hub — your daily command center.">
+  <title>Mamun Productivity Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Mamun Productivity Hub home">
+        <span class="brand-mark">M</span><span class="brand-copy"><b>MAMUN</b><small>PRODUCTIVITY HUB</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="tasks"><span>☑</span> Task Manager</button>
+        <button class="nav-link" data-page="planner"><span>▤</span> Daily Planner</button>
+        <button class="nav-link" data-page="pomodoro"><span>◷</span> Focus Timer</button>
+        <button class="nav-link" data-page="notes"><span>▧</span> Notes</button>
+        <button class="nav-link" data-page="habits"><span>◈</span> Habit Tracker</button>
+        <button class="nav-link" data-page="calendar"><span>▦</span> Calendar</button>
+        <button class="nav-link" data-page="calculator"><span>⌗</span> Calculator</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✦</span><b>Small steps, big results.</b><p>Progress is built one focused day at a time.</p></div>
+        <div class="profile"><div class="avatar">MJ</div><div><b>My Workspace</b><small>Personal account</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Dashboard</b></div>
+        <div class="top-actions"><span class="date-chip" id="todayLabel"></span><button class="icon-button" id="themeToggle" title="Toggle theme">☼</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><div class="eyebrow">YOUR DAILY COMMAND CENTER</div><h1>Make today <span>count.</span></h1><p class="subheading">A little progress each day adds up to big results.</p></div><button class="primary-btn" data-go="tasks">＋ Add a task</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon purple">✓</span></div><strong id="statDone">0</strong><small><span class="positive">Today</span> · completed tasks</small><div class="mini-progress"><i id="doneBar"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Tasks in progress</span><span class="stat-icon blue">◷</span></div><strong id="statPending">0</strong><small>Keep your momentum going</small><div class="mini-progress blue-bar"><i id="pendingBar"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Habits checked</span><span class="stat-icon green">✦</span></div><strong id="statHabits">0<span class="stat-suffix"> / 0</span></strong><small>Today's habit progress</small><div class="mini-progress green-bar"><i id="habitBar"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Focus sessions</span><span class="stat-icon orange">◎</span></div><strong id="statFocus">0</strong><small>Completed pomodoro sessions</small><div class="mini-progress orange-bar"><i id="focusBar"></i></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel tasks-panel"><div class="panel-heading"><div><h2>Today's tasks</h2><p>Your priorities for today</p></div><button class="text-btn" data-go="tasks">View all →</button></div><div id="dashboardTasks" class="task-list empty-state">No tasks yet. Add your first task to get started.</div></article>
+          <article class="panel focus-panel"><div class="panel-heading"><div><h2>Focus session</h2><p>Make space for deep work</p></div><span class="live-dot">● LIVE</span></div><div class="focus-orb"><div class="orb-inner"><small>FOCUS TIME</small><strong id="miniTimer">25:00</strong><span>Stay in the zone</span></div></div><button class="primary-btn full-btn" data-go="pomodoro">Start focusing →</button></article>
+        </div>
+        <article class="panel quote-panel"><span class="quote-mark">“</span><div><h3>Focus on being productive instead of busy.</h3><p>— Tim Ferriss</p></div><span class="sparkle">✧</span></article>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="page-heading"><div><div class="eyebrow">STAY ON TOP OF IT</div><h1>Task manager</h1><p class="subheading">Turn your plans into progress.</p></div></div>
+        <div class="panel form-panel"><form id="taskForm" class="inline-form"><input id="taskInput" required maxlength="100" placeholder="What needs to get done?"><select id="taskPriority"><option value="Medium">Medium priority</option><option value="High">High priority</option><option value="Low">Low priority</option></select><input id="taskDate" type="date"><button class="primary-btn">＋ Add task</button></form></div>
+        <div class="filter-row"><div class="filter-tabs"><button class="filter active" data-filter="all">All tasks</button><button class="filter" data-filter="active">To do</button><button class="filter" data-filter="done">Completed</button></div><span class="muted" id="taskCount">0 tasks</span></div>
+        <div class="panel"><div id="taskList" class="task-list empty-state">Your task list is clear. Add something above.</div></div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-heading"><div><div class="eyebrow">PLAN WITH PURPOSE</div><h1>Daily planner</h1><p class="subheading">Give your day a clear direction.</p></div></div>
+        <div class="panel form-panel"><form id="planForm" class="inline-form"><input id="planTime" type="time" required><input id="planTitle" required placeholder="Add an activity or event"><button class="primary-btn">＋ Add schedule</button></form></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Your schedule</h2><p id="plannerDate"></p></div></div><div id="planList" class="timeline empty-state">No activities planned yet.</div></div>
+      </section>
+
+      <section class="page" id="page-pomodoro">
+        <div class="page-heading"><div><div class="eyebrow">DEEP WORK MODE</div><h1>Focus timer</h1><p class="subheading">One thing at a time. You've got this.</p></div></div>
+        <div class="panel timer-panel"><div class="timer-tabs"><button class="timer-tab active" data-minutes="25" data-mode="Focus">Focus</button><button class="timer-tab" data-minutes="5" data-mode="Short break">Short break</button><button class="timer-tab" data-minutes="15" data-mode="Long break">Long break</button></div><div class="big-timer" id="bigTimer">25:00</div><div class="timer-mode" id="timerMode">TIME TO FOCUS</div><div class="timer-controls"><button class="primary-btn" id="timerStart">▶ Start</button><button class="secondary-btn" id="timerReset">↻ Reset</button></div><p class="muted" id="sessionCount">0 focus sessions completed</p></div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="page-heading"><div><div class="eyebrow">THOUGHTS, CAPTURED</div><h1>Quick notes</h1><p class="subheading">Keep important ideas close.</p></div><button class="primary-btn" id="newNote">＋ New note</button></div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <section class="page" id="page-habits">
+        <div class="page-heading"><div><div class="eyebrow">BUILD BETTER ROUTINES</div><h1>Habit tracker</h1><p class="subheading">Consistency beats intensity.</p></div></div>
+        <div class="panel form-panel"><form id="habitForm" class="inline-form"><input id="habitInput" required maxlength="50" placeholder="e.g. Read for 20 minutes"><button class="primary-btn">＋ Add habit</button></form></div>
+        <div class="habit-summary panel"><div><span class="muted">DAILY COMPLETION</span><strong id="habitSummary">0%</strong></div><div class="summary-track"><i id="habitSummaryBar"></i></div></div>
+        <div id="habitList" class="habit-list"></div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="page-heading"><div><div class="eyebrow">SEE THE BIG PICTURE</div><h1>Calendar</h1><p class="subheading">Your tasks and plans in one place.</p></div></div>
+        <div class="panel calendar-panel"><div class="calendar-head"><button class="icon-button" id="prevMonth">‹</button><h2 id="monthLabel"></h2><button class="icon-button" id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend"><span><i class="legend-task"></i> Tasks</span><span><i class="legend-plan"></i> Schedule</span></div></div>
+      </section>
+
+      <section class="page" id="page-calculator">
+        <div class="page-heading"><div><div class="eyebrow">QUICK CALCULATIONS</div><h1>Calculator</h1><p class="subheading">A simple tool for everyday math.</p></div></div>
+        <div class="panel calculator-panel"><div class="calc-display"><small id="calcExpression">Ready</small><strong id="calcValue">0</strong></div><div class="calc-keys">
+          <button class="calc-clear" data-calc="clear">AC</button><button data-calc="back">⌫</button><button data-calc="%">%</button><button class="calc-op" data-calc="/">÷</button>
+          <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button class="calc-op" data-calc="*">×</button>
+          <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button class="calc-op" data-calc="-">−</button>
+          <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button class="calc-op" data-calc="+">+</button>
+          <button class="calc-zero" data-calc="0">0</button><button data-calc=".">.</button><button class="calc-equal" data-calc="=">=</button>
+        </div></div>
+      </section>
+      <footer>© <span id="year"></span> Mamun Productivity Hub <span>·</span> Built for better days.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
